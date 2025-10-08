@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Produk - Luska</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tambahkan Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #fff5f2;
+            color: #333;
+        }
+        header {
+            background: #e53935;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 36px;
+            margin: 0;
+        }
+        nav {
+            background: #ff7043;
+            text-align: center;
+            padding: 12px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .description {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #444;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #ff7043;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            color: #e53935;
+            margin-bottom: 10px;
+        }
+        .card p {
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .price {
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        footer {
+            text-align: center;
+            background: #ff7043;
+            padding: 15px;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌶️ Profil Produk Luska</h1>
+        <p>Lumpia Seblak Kaya Rasa - Pedas, Gurih, dan Bikin Nagih!</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Dashboard</a> 
+        <a href="profil.html">Profil Penjual</a> 
+        <a href="pemesanan.html">Pemesanan</a> 
+        <a href="detail.html">Detail Pemesanan</a>
+    </nav>
+
+    <!-- Deskripsi Produk -->
+    <div class="description">
+        <p>
+            <strong>LUSKA</strong> merupakan jajanan inovasi yang mengusung tema modern dan tradisional, 
+            memadukan citarasa gurih dan pedas yang memanjakan setiap lidah di setiap gigitannya.
+        </p>
+    </div>
+
+    <div class="container">
+        <!-- Varian Original -->
+        <div class="card">
+            <img src="original.jpg" alt="Luska Original">
+            <h2>Luska Original</h2>
+            <p>Varian klasik dengan cita rasa gurih pedas ringan, cocok untuk semua kalangan.</p>
+            <p class="price">Rp 5.000 / pcs</p>
+        </div>
+
+        <!-- Varian Sedang -->
+        <div class="card">
+            <img src="sedang.jpg" alt="Luska Sedang">
+            <h2>Luska Sedang</h2>
+            <p>Sensasi pedas sedang yang pas, bikin nagih tanpa bikin kepedesan berlebih.</p>
+            <p class="price">Rp 5.000 / pcs</p>
+        </div>
+
+        <!-- Varian Pedas -->
+        <div class="card">
+            <img src="pedas.jpg" alt="Luska Pedas">
+            <h2>Luska Pedas</h2>
+            <p>Untuk pecinta pedas sejati! Rasa pedas menggigit yang bikin lidah bergoyang.</p>
+            <p class="price">Rp 7.000 / pcs</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Luska. Lumpia Seblak Kaya Rasa - Pedasnya Bikin Bahagia 🌶️
+    </footer>
+</body>
+</html>

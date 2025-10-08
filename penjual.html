@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Penjual - Luska</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f2;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #e63946;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        nav {
+            background: #ff7043;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .info {
+            flex: 1;
+        }
+        .info h2 {
+            color: #e63946;
+            margin-bottom: 15px;
+        }
+        .info p {
+            margin: 10px 0;
+            font-size: 15px;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .stats {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        .stat-box {
+            flex: 1;
+            background: #fff0eb;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #e63946;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        }
+        .stat-box span {
+            font-size: 20px;
+            display: block;
+        }
+        .product-img {
+            flex: 1;
+            text-align: center;
+        }
+        .product-img img {
+            max-width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #ff7043;
+            margin-top: 30px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Profil Penjual</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="profil.html">Profil Produk</a>
+        <a href="pemesanan.html">Pemesanan</a>
+        <a href="detail.html">Detail Pemesanan</a>
+    </nav>
+
+    <div class="container">
+        <!-- Gambar Produk -->
+        <div class="product-img">
+            <img src="luksa.png" alt="Luska Lumpia Seblak">
+        </div>
+
+        <!-- Info Penjual -->
+        <div class="info">
+            <h2>Informasi Penjual</h2>
+            <p>📍 Jl. H. Komarudin, No 56, Rajabasa, Bandar Lampung</p>
+            <p>📞 087820706809</p>
+            <a href="https://wa.me/6287820706809" target="_blank" class="whatsapp-btn">💬 Hubungi via WhatsApp</a>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span>250+</span>
+                    Pcs Terjual Bulan Ini
+                </div>
+                <div class="stat-box">
+                    <span>⭐ 4.9</span>
+                    Rating Pelanggan
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Luska. Lumpia Seblak Kaya Rasa - Pedasnya Bikin Bahagia 🌶️
+    </footer>
+</body>
+</html>

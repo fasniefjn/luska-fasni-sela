@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Admin - Luska</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔐 Login Admin Luska</h1>
+        <p>Masukkan username dan password untuk mengakses dashboard admin</p>
+    </header>
+
+    <div class="login-container">
+        <form action="admin.html" method="get">
+            <input type="text" placeholder="Username: admin" required><br>
+            <input type="password" placeholder="Password: admin" required><br>
+            <button type="submit">Masuk</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Luska ERP</p>
+    </footer>
+</body>
+</html>

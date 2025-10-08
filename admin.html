@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Luska ERP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      font-family: "Poppins", sans-serif;
+      background-color: #fff7f7;
+    }
+    .sidebar {
+      width: 240px;
+      background: #e53935;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 20px; font-size: 22px; letter-spacing: 1px; }
+    .sidebar a {
+      display: block; color: white; text-decoration: none; padding: 10px 15px; margin: 8px 0;
+      border-radius: 8px; transition: background 0.3s; font-weight: 500;
+    }
+    .sidebar a:hover, .sidebar a.active { background: #c62828; }
+    .main-content { margin-left: 260px; padding: 20px 40px; flex-grow: 1; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    section {
+      display: none; background: #fff; padding: 20px; border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 30px;
+    }
+    section.active { display: block; }
+    table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 15px; }
+    th, td { padding: 10px; border: 1px solid #ddd; }
+    th { background: #fce4ec; }
+    h2, h3 { color: #c62828; }
+    footer { text-align: center; margin-top: 20px; color: #777; }
+    .card-box { display: flex; gap: 20px; flex-wrap: wrap; }
+    .mini-card {
+      background: #fff3f3; border-radius: 12px; flex: 1; padding: 20px; text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.3s;
+    }
+    .mini-card:hover { transform: translateY(-5px); }
+    canvas { margin-top: 20px; width: 100% !important; height: 400px !important; }
+    .export-buttons { margin-top: 20px; text-align: center; }
+    .export-buttons button {
+      padding: 10px 20px; border: none; border-radius: 8px;
+      cursor: pointer; font-weight: bold; margin: 0 5px;
+    }
+    .export-pdf { background: #ff5c33; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>🌶️ Admin Luska</h2>
+    <a href="#" class="active" onclick="showSection('overview')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('penjualan')">💰 Penjualan</a>
+    <a href="#" onclick="showSection('pemasukan')">📈 Pemasukan</a>
+    <a href="#" onclick="showSection('stok')">📦 Stok</a>
+    <a href="#" onclick="showSection('laporan')">🧾 Laporan</a>
+    <a href="#" onclick="showSection('analitik')">📊 Analitik</a>
+    <a href="index.html" style="margin-top:40px; background:#fff; color:#c62828;">⬅️ Kembali</a>
+  </div>
+
+  <div class="main-content">
+    <section id="overview" class="active">
+      <h2>📊 Dashboard Admin Luska</h2>
+      <p>Kelola seluruh aktivitas bisnis dan pantau performa penjualan dalam satu tempat.</p>
+      <div class="card-box">
+        <div class="mini-card">
+          <h3>💰 Total Penjualan</h3>
+          <p><b class="total-penjualan">Rp 0</b></p>
+        </div>
+        <div class="mini-card">
+          <h3>📦 Produk Terjual</h3>
+          <p><b class="produk-terjual">0 pcs</b></p>
+        </div>
+        <div class="mini-card">
+          <h3>📈 Pemasukan Bulan Ini</h3>
+          <p><b class="pemasukan-bulan">Rp 0</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="penjualan">
+      <h2>💰 Data Penjualan</h2>
+      <p>Rekap transaksi penjualan berdasarkan varian dan tanggal.</p>
+      <table id="tabel-penjualan">
+        <tr><th>Tanggal</th><th>Varian</th><th>Jumlah Terjual</th><th>Total</th></tr>
+      </table>
+    </section>
+
+    <section id="pemasukan">
+      <h2>📈 Data Pemasukan</h2>
+      <p>Total pendapatan berdasarkan waktu.</p>
+      <table id="tabel-pemasukan">
+        <tr><th>Tanggal</th><th>Pemasukan</th><th>Keterangan</th></tr>
+      </table>
+    </section>
+
+    <section id="stok">
+      <h2>📦 Stok Produk</h2>
+      <p>Kelola stok bahan baku dan produk jadi.</p>
+      <table id="tabel-stok">
+        <tr><th>Varian</th><th>Stok Awal</th><th>Terjual</th><th>Sisa Stok</th></tr>
+        <tr><td>Original</td><td>150</td><td>50</td><td class="sisa-stok">100</td></tr>
+        <tr><td>Sedang</td><td>120</td><td>30</td><td class="sisa-stok">90</td></tr>
+        <tr><td>Pedas</td><td>100</td><td>25</td><td class="sisa-stok">75</td></tr>
+      </table>
+      <br>
+      <button id="tambahStokBtn">➕ Tambah Stok</button>
+
+      <div id="formTambahStok" style="display:none; margin-top:15px;">
+        <h3>Tambah Stok Baru</h3>
+        <label for="varianSelect">Varian:</label>
+        <select id="varianSelect">
+          <option value="Original">Original</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Pedas">Pedas</option>
+        </select><br><br>
+
+        <label for="jumlahTambah">Jumlah Tambah:</label>
+        <input type="number" id="jumlahTambah" placeholder="Masukkan jumlah" min="1"><br><br>
+
+        <button id="simpanStokBtn">Simpan</button>
+      </div>
+    </section>
+
+    <!-- 🔥 Bagian laporan -->
+    <section id="laporan">
+      <h2>🧾 Laporan Keuangan</h2>
+      <ul>
+        <li>Total Penjualan: <span class="laporan-total">Rp 0</span></li>
+        <li>Total Pengeluaran: Rp 500.000</li>
+        <li>Laba Bersih: <span class="laporan-laba">Rp 0</span></li>
+      </ul>
+
+      <h3>📜 Riwayat Transaksi</h3>
+      <table id="tabel-laporan">
+        <tr><th>Tanggal</th><th>Nama Pemesan</th><th>Varian</th><th>Jumlah</th><th>Harga</th><th>Total</th><th>Alamat</th></tr>
+      </table>
+
+      <div class="export-buttons">
+        <button id="exportPDF" class="export-pdf">📄 Export PDF</button>
+      </div>
+    </section>
+
+    <section id="analitik">
+      <h2>📊 Analitik Penjualan</h2>
+      <p>Grafik penjualan per varian produk:</p>
+      <canvas id="chartPenjualan"></canvas>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Luska ERP - Lumpia Seblak Kaya Rasa</p>
+    </footer>
+  </div>
+
+  <!-- Library jsPDF dan autoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".sidebar a").forEach(link => link.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      event.target.classList.add("active");
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const dataPenjualan = JSON.parse(localStorage.getItem("penjualanLuska")) || [];
+      let totalPemasukan = 0;
+      let totalProduk = 0;
+
+      const tabelPenjualan = document.getElementById("tabel-penjualan");
+      const tabelPemasukan = document.getElementById("tabel-pemasukan");
+      const tabelLaporan = document.getElementById("tabel-laporan");
+
+      dataPenjualan.forEach(p => {
+        totalPemasukan += p.total;
+        totalProduk += p.jumlah;
+
+        const tr1 = document.createElement("tr");
+        tr1.innerHTML = `<td>${p.tanggal}</td><td>${p.varian}</td><td>${p.jumlah}</td><td>Rp ${p.total.toLocaleString("id-ID")}</td>`;
+        tabelPenjualan.appendChild(tr1);
+
+        const tr2 = document.createElement("tr");
+        tr2.innerHTML = `<td>${p.tanggal}</td><td>Rp ${p.total.toLocaleString("id-ID")}</td><td>Penjualan varian ${p.varian}</td>`;
+        tabelPemasukan.appendChild(tr2);
+
+        const tr3 = document.createElement("tr");
+        tr3.innerHTML = `<td>${p.tanggal}</td><td>${p.nama}</td><td>${p.varian}</td><td>${p.jumlah}</td><td>Rp ${p.harga.toLocaleString("id-ID")}</td><td>Rp ${p.total.toLocaleString("id-ID")}</td><td>${p.alamat}</td>`;
+        tabelLaporan.appendChild(tr3);
+      });
+
+      document.querySelector(".total-penjualan").textContent = "Rp " + totalPemasukan.toLocaleString("id-ID");
+      document.querySelector(".produk-terjual").textContent = totalProduk + " pcs";
+      document.querySelector(".pemasukan-bulan").textContent = "Rp " + totalPemasukan.toLocaleString("id-ID");
+      document.querySelector(".laporan-total").textContent = "Rp " + totalPemasukan.toLocaleString("id-ID");
+      document.querySelector(".laporan-laba").textContent = "Rp " + (totalPemasukan - 500000).toLocaleString("id-ID");
+
+      // === GRAFIK PENJUALAN ===
+      const ctx = document.getElementById('chartPenjualan').getContext('2d');
+      const dataVarian = { "Original": 0, "Sedang": 0, "Pedas": 0 };
+      dataPenjualan.forEach(p => dataVarian[p.varian] += p.jumlah);
+      new Chart(ctx, {
+        type: 'bar',
+        data: { labels: Object.keys(dataVarian), datasets: [{ label: 'Jumlah Terjual (pcs)', data: Object.values(dataVarian), backgroundColor: ['#ff8a80', '#ff5252', '#d50000'] }] },
+        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+      });
+
+      // === EXPORT PDF (PAKAI AUTOTABLE) ===
+      document.getElementById("exportPDF").addEventListener("click", () => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF("landscape");
+        doc.text("Laporan Penjualan Luska", 140, 15, { align: "center" });
+
+        doc.autoTable({
+          html: "#tabel-laporan",
+          startY: 25,
+          styles: { fontSize: 10, halign: "center" },
+          headStyles: { fillColor: [198, 40, 40] },
+          theme: "grid"
+        });
+
+        doc.save("Laporan_Penjualan_Luska.pdf");
+      });
+    });
+
+    // === TAMBAH STOK ===
+    const tambahStokBtn = document.getElementById('tambahStokBtn');
+    const formTambahStok = document.getElementById('formTambahStok');
+    const simpanStokBtn = document.getElementById('simpanStokBtn');
+
+    tambahStokBtn.addEventListener('click', () => {
+      formTambahStok.style.display = formTambahStok.style.display === 'none' ? 'block' : 'none';
+    });
+
+    simpanStokBtn.addEventListener('click', () => {
+      const varian = document.getElementById('varianSelect').value;
+      const jumlahTambah = parseInt(document.getElementById('jumlahTambah').value);
+      if (!jumlahTambah || jumlahTambah <= 0) {
+        alert('Masukkan jumlah stok yang valid!');
+        return;
+      }
+
+      const rows = document.querySelectorAll('#tabel-stok tr');
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length && cells[0].textContent === varian) {
+          const stokAwalCell = cells[1];
+          const sisaCell = cells[3];
+          stokAwalCell.textContent = parseInt(stokAwalCell.textContent) + jumlahTambah;
+          sisaCell.textContent = parseInt(sisaCell.textContent) + jumlahTambah;
+        }
+      });
+
+      alert(`Stok varian "${varian}" berhasil ditambahkan sebanyak ${jumlahTambah}.`);
+      document.getElementById('jumlahTambah').value = '';
+      formTambahStok.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
